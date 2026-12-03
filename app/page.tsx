@@ -1,7 +1,15 @@
 import { Button } from "@/components/ui/button";
-import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Plus } from "lucide-react";
-import Link from "next/link";
+import { applications } from "@/lib/mock-data";
+import KanbanColumn from "@/components/kanban-column";
+import { Status } from "@/lib/types";
+
+const columns: { status: Status; title: string }[] = [
+  { status: "todo", title: "À postuler" },
+  { status: "applied", title: "Candidature envoyée" },
+  { status: "interview", title: "Entretien" },
+  { status: "offer", title: "Offre reçue" },
+];
 
 export default function Home() {
   return (
@@ -10,17 +18,17 @@ export default function Home() {
       <Button className="w-fit" variant="outline">
         <Plus data-icon="inline-start" /> Ajouter une offre
       </Button>
-      <Card>
-        <CardHeader>
-          <CardTitle>Mes candidatures</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <Link className="hover:underline" href="/offres/1">
-            Voir mon offre
-          </Link>
-          <p>Voici mes candidatures</p>
-        </CardContent>
-      </Card>
+      <div className="grid grid-cols-4 gap-4">
+        {columns.map((column) => (
+          <KanbanColumn
+            key={column.status}
+            title={column.title}
+            applications={applications.filter(
+              (application) => application.status === column.status,
+            )}
+          />
+        ))}
+      </div>
     </main>
   );
 }
